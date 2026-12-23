@@ -1,0 +1,28 @@
+name: Windows offline checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: MSVC x64 and .NET 10
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build Release and run the three offline CTest suites
+        shell: cmd
+        run: .\build.cmd
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build the WinPcmFork bindings
+        run: dotnet build examples/Managed/Managed.csproj -c Release

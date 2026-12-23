@@ -1,0 +1,6 @@
+WinPcmFork
+Driverless, zero-injection Windows SFX APO engine for per-app pre-mix PCM capture and cross-session audio routing.
+Copyright (c) 2026 HaoW-Tao and WinPcmFork contributors
+
+Distributed under the MIT License (SPDX: MIT). See LICENSE.
+Windows, the Windows SDK and the toolchain are not distributed here.
